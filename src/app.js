@@ -23,7 +23,16 @@ const origenesPermitidos = process.env.FRONTEND_URL
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || origenesPermitidos.length === 0 || origenesPermitidos.includes(origin)) {
+      const esCloudflare =
+        origin &&
+        (origin.endsWith('.workers.dev') || origin.endsWith('.pages.dev'));
+
+      if (
+        !origin ||
+        origenesPermitidos.length === 0 ||
+        origenesPermitidos.includes(origin) ||
+        esCloudflare
+      ) {
         return callback(null, true);
       }
       return callback(new Error('Origen no permitido por la política de CORS.'));
