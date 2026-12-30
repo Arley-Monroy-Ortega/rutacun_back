@@ -15,9 +15,9 @@ const app = express();
 // Cabeceras de seguridad básicas con Helmet
 app.use(helmet());
 
-// Configuración de CORS usando la variable FRONTEND_URL (soporta varias URLs separadas por coma)
+// Configuración de CORS usando la variable FRONTEND_URL (quitamos "/" final si lo ponen por error)
 const origenesPermitidos = process.env.FRONTEND_URL
-  ? process.env.FRONTEND_URL.split(',').map((url) => url.trim())
+  ? process.env.FRONTEND_URL.split(',').map((url) => url.trim().replace(/\/$/, ''))
   : [];
 
 app.use(

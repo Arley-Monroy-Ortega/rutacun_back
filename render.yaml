@@ -1,0 +1,31 @@
+# Configuración para desplegar el backend y PostgreSQL en Render (Blueprint)
+databases:
+  - name: rutacun-db
+    databaseName: cun
+    user: cun_user
+    plan: free
+
+services:
+  - type: web
+    name: rutacun-back
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    # Corre primero db:init (es idempotente) y luego arranca Express
+    startCommand: npm run db:init && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_SSL
+        value: "true"
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rutacun-db
+          property: connectionString
