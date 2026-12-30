@@ -17,10 +17,10 @@ SHOW work_mem;
 SHOW maintenance_work_mem;
 SHOW max_connections;
 
--- 3. Revisión de almacenamiento físico (tablespaces) y tamaño total de la BD
+-- 3. Revisión de tablespaces disponibles y tamaño total de la BD
+-- Nota: en la nube (Render) pg_tablespace_size('pg_global') exige superusuario, por eso listamos spcname y consultamos el tamaño de nuestra BD
 SELECT
-    spcname AS tablespace,
-    pg_size_pretty(pg_tablespace_size(oid)) AS tamano_tablespace
+    spcname AS tablespace
 FROM pg_tablespace;
 
 SELECT
